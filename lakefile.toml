@@ -1,0 +1,45 @@
+name = "Thomson19"
+version = "0.1.0"
+defaultTargets = ["N19", "Certificates", "Showcase", "Showcase_WithProofs"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+# The statement of the main theorem, with Mathlib as its only import.
+[[lean_lib]]
+name = "Showcase"
+
+# The same statement with its proof, which imports the libraries below.
+[[lean_lib]]
+name = "Showcase_WithProofs"
+
+# The readers of the binary files with the numbers of the certificates (`nat% "…"`, `ce% …`), elaborators
+# that are compiled to native code. They only produce literals; the kernel checks every statement about them.
+[[lean_lib]]
+name = "CAPNumeral"
+srcDir = "LeanCode"
+precompileModules = true
+
+# Checkers for the Lean kernel and their soundness theorems (general library).
+[[lean_lib]]
+name = "CAP"
+srcDir = "LeanCode"
+globs = ["CAP.+"]
+
+# The theorem for 19 points: statement, geometry of the hull, bounds for the energy, symmetry group and
+# polyhedron.
+[[lean_lib]]
+name = "N19"
+srcDir = "LeanCode"
+globs = ["N19.+"]
+
+# The certificates: generated modules with exact data, checked by the kernel (`decide +kernel`), and the
+# theorems that follow from them. Every Lean file below Certificates/ is a module of this library. A module is
+# compiled with one thread and its declarations one after the other: otherwise several large certificates of
+# a module are checked at the same time, and the module needs up to three times the memory.
+[[lean_lib]]
+name = "Certificates"
+globs = ["Certificates.+"]
+weakLeanArgs = ["-j1", "-DElab.async=false"]
