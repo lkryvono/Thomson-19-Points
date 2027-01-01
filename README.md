@@ -306,7 +306,10 @@ archives of the release `certificates` (634 MB). It downloads them with the GitH
 all modules and data files with the SHA-256 values of [Certificates/MANIFEST.sha256](Certificates/MANIFEST.sha256).
 
 The 5,401 modules of the proof were compiled one by one with Lean 4.33.1 and Mathlib v4.33.1, in 25.9 hours of CPU
-time. The build of a fresh copy of this repository with the three commands above is not finished yet; its result and its time will
+time. On 1 January 2027 `lake build` ended without an error in a copy of this repository in
+which 1,119 of the 5,402 modules had been built before the proof was complete. Of these only the modules were kept
+whose source, data and imports are unchanged; the other 4,283 modules were compiled in this run.
+The build of a fresh copy of this repository with the three commands above is not finished yet; its result and its time will
 be added here. `LEAN_NUM_THREADS` is the number of modules that are compiled at a time. The memory decides how many these can be:
 the largest module, `Certificates.Valley.G11215g5`, needs 25.4 GB, 348 modules need more than 4 GB, and all others less. The
 unpacked data files need 1.9 GB of disk space.
